@@ -1,0 +1,153 @@
+/* Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar Base */
+.navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #ddd;
+  padding: 0.5rem 1rem;
+  z-index: 1000;
+  position: relative;
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.navbar-brand img {
+  max-height: 50px;
+}
+
+.navbar-toggler {
+  border: none;
+  font-size: 1.5rem;
+  background: transparent;
+  cursor: pointer;
+  display: none;
+}
+
+.navbar-nav {
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: block;
+  padding: 10px 15px;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #007bff;
+}
+
+/* First-Level Dropdown */
+.nav-item > ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: none;
+  background-color: #ffffff;
+  min-width: 200px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 999;
+}
+
+.nav-item:hover > ul {
+  display: block;
+}
+
+.nav-item ul li {
+  position: relative;
+}
+
+.nav-item ul li a {
+  padding: 10px 20px;
+  display: block;
+  white-space: nowrap;
+}
+
+/* Nested Dropdown (Level 2+) */
+.nav-item ul li ul {
+  left: 100%;
+  top: 0;
+  display: none;
+  position: absolute;
+}
+
+.nav-item ul li:hover > ul {
+  display: block;
+}
+
+/* Responsive Navbar */
+@media (max-width: 992px) {
+  .navbar-toggler {
+    display: block;
+  }
+
+  .collapse {
+    display: none;
+    width: 100%;
+  }
+
+  .collapse.show {
+    display: block;
+  }
+
+  .navbar-nav {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .nav-link {
+    padding: 10px 15px;
+  }
+
+  .nav-item > ul,
+  .nav-item ul li ul {
+    position: static;
+    box-shadow: none;
+    display: none;
+    background-color: transparent;
+  }
+
+  .nav-item.show > ul {
+    display: block;
+  }
+
+  .nav-item ul li:hover > ul {
+    display: block;
+  }
+
+  .nav-item ul li a {
+    padding-left: 30px;
+  }
+
+  .nav-item ul li ul a {
+    padding-left: 50px;
+  }
+}
+
+/* Navbar Toggle Script Helper (Optional if not using Bootstrap) */
+.navbar-toggler[aria-expanded="true"] + .collapse {
+  display: block;
+}
